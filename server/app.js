@@ -443,6 +443,7 @@ app.get("/sitemap.xml", (req, res) => {
 });
 app.use(express.static(resolve("dist")));
 app.get("/{*path}", (req, res) => res.sendFile(resolve("dist/index.html")));
+// eslint-disable-next-line no-unused-vars
 app.use((err, req, res, next) => {
   console.error("Request failed:", err.code || err.name);
   res.status(err.status === 400 ? 400 : 500).json({
