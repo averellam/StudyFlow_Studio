@@ -1,55 +1,65 @@
-StudyFlow Studio — delivered revision checks
-December 4, 2026 (America/New_York)
+STUDYFLOW STUDIO — SOFTWARE TESTING REPORT
 
-COMMAND: npm run build
-EXIT: 0
-npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+Date: December 5, 2026
+Version: 1.0.0
+Branch: development
 
-> studyflow@1.0.0 build
-> vite build
+AUTOMATED TESTING
+Command: npm test
 
-vite v7.3.8 building client environment for production...
-transforming...
-✓ 28 modules transformed.
-rendering chunks...
-computing gzip size...
-dist/index.html                   0.76 kB │ gzip:  0.45 kB
-dist/assets/index-BhTrMYi1.css   56.62 kB │ gzip: 12.32 kB
-dist/assets/index-CyHkxIBY.js   284.66 kB │ gzip: 87.49 kB
-✓ built in 1.30s
+Total tests: 14
+Passed: 14
+Failed: 0
+Cancelled: 0
+Skipped: 0
+Duration: 4755.400042 ms
+Result: PASS
 
-COMMAND: npm test
-EXIT: 0
-npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+TEST COVERAGE
 
-> studyflow@1.0.0 test
-> node --test tests/*.test.js
+1. Authentication, CRUD operations, data isolation, validation, reminders, and logout.
+2. Deadline ranking, tie handling, completed task exclusion, and mutation prevention.
+3. Time-budget constraints, task splitting, and deferred tasks.
+4. Reminder preferences, snoozing, intensity, and cooldown.
+5. Review and generic task breakdown templates.
+6. Energy-based planning and future work dates.
+7. Context-specific task breakdown suggestions.
+8. Step progress, reward uniqueness, and companion feeding.
+9. Deadline preservation, workspace privacy, and persistence.
+10. Task-linked focus sessions, reload persistence, and elapsed-time tracking.
+11. Duplicate reward prevention and invalid input rejection.
+12. Reminder persistence, dismissal, and account restrictions.
+13. Workspace stability after task deletion.
+14. React DOM integration covering login, task creation, restoration, editing, planning, steps, and reminders.
 
-✔ authenticated CRUD, isolation, validation, reminder lifecycle and logout (1690.398862ms)
-✔ deadline ranking, ties, completed exclusion and no mutation (9.880319ms)
-✔ plan caps budget, splits long task and defers others (0.623786ms)
-✔ reminders respect completion, off, mute, snooze, intensity and cooldown (16.478375ms)
-✔ review and generic breakdown templates (0.769344ms)
-✔ low energy prefers manageable effort after urgent deadlines; future work dates stay deferred (0.612376ms)
-✔ description changes relevant step suggestions; generic fallback does not pretend understanding (0.433884ms)
-✔ step progress starts task; rewards are once per step across uncheck/recheck, editing and feed (41.005189ms)
-✔ work date changes preserve deadline, saved plan and state are private and durable (11.301081ms)
-✔ focus is bound to owned task, survives reload, records elapsed time once and protects plan (14.869051ms)
-✔ completion rewards do not duplicate; invalid steps and zero duration are rejected (22.16988ms)
-✔ eligible reminders survive refresh; dismissal suppresses them and is account restricted (14.026679ms)
-✔ deleting a planned task does not break workspace preferences (3.603758ms)
-✔ React DOM end-to-end: login, create, restore, edit, plan, steps and reminders (4257.407039ms)
-ℹ tests 14
-ℹ suites 0
-ℹ pass 14
-ℹ fail 0
-ℹ cancelled 0
-ℹ skipped 0
-ℹ todo 0
-ℹ duration_ms 4948.915236
+STATIC CODE ANALYSIS
+Command: npm run lint
+Tool: ESLint
+Result: PASS
+No errors or warnings reported.
 
-The React DOM workflow also exercises all four tour screens and closes the tour, then verifies task editing through the actions menu. The reload check waits for the saved page URL before re-mounting.
+CODE FORMATTING
+Command: npm run format:check
+Tool: Prettier
+Result: PASS
+All matched files use Prettier code style.
 
-SQLite: integrity_check OK; uploaded accounts and tasks preserved; login sessions cleared in delivered copy.
+PRODUCTION BUILD
+Command: npm run build
+Tool: Vite 7.3.8
+Modules transformed: 28
+Build duration: 650 ms
+Result: PASS
 
-Browser screenshot validation was blocked by the execution environment (Chromium could not create its process socket). No claim of live Safari, mobile rendering, or browser drag-and-drop verification is made. Use the manual Mac checks in CHANGES_AND_TESTING.md.
+DEPENDENCY SECURITY AUDIT
+Command: npm audit
+Reported vulnerabilities: 0
+Result: PASS
+
+SUMMARY
+
+All five automated quality checks passed successfully. No automated test failures, linting errors, formatting violations, build failures, or known dependency vulnerabilities were reported.
+
+LIMITATIONS
+
+Automated checks do not replace manual browser testing, responsive design verification, accessibility evaluation, or a comprehensive security assessment. These remain separate verification activities.

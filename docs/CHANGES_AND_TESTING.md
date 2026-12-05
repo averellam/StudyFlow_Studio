@@ -55,3 +55,15 @@ These are implementation changes, not a claim that a human has performed every b
 ## Adaptive demonstration
 
 Create an unfinished 45-minute task due soon with effort High and a separate lower-effort task due later. Build Low-energy/15-minute plan, then High-energy/45-minute plan. Urgent overdue/due-today tasks are protected; Low-energy prefers easier nonurgent tasks. Show explanations and leftover work. Start a block, save real focus, show the reduced estimate and snack, then feed Moss. Work on tomorrow must never extend the actual deadline.
+
+## Automated Testing Evidence
+
+**Date:** December 5, 2026
+
+All 14 automated tests passed with zero failures. ESLint, Prettier, the production build, and the dependency security audit also passed successfully.
+
+![Automated testing and code quality verification](screenshots/automated-testing.png)
+
+[View detailed test results](TEST_RESULTS.txt)
+
+Manual browser testing and responsive design verification remain separate testing activities.
