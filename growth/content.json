@@ -1,0 +1,54 @@
+{
+  "product": "StudyFlow",
+  "brand": "A calmer way to organize student life",
+  "pricing": "Student prototype; no paid offer",
+  "legal": "CS 360 student project; no system push notifications or predictive AI.",
+  "audiences": [
+    {
+      "id": "working-students",
+      "title": "Student Planner for Balancing College and Work",
+      "description": "Organize school, work and personal tasks with StudyFlow. Choose your available time and energy, review manageable work blocks and control deadline reminders.",
+      "h1": "Plan college and work in manageable steps",
+      "value": "Time-budgeted planning",
+      "proof": "public/about.html",
+      "keyword": "student planner for work and college"
+    },
+    {
+      "id": "busy-students",
+      "title": "Daily Study Planner for Busy College Students",
+      "description": "Turn competing deadlines into manageable next steps with StudyFlow. Organize tasks, choose your available time and review a rule-based daily study plan.",
+      "h1": "Make a manageable study plan",
+      "value": "Rule-based daily planning",
+      "proof": "public/about.html",
+      "keyword": "daily study planner for college students"
+    }
+  ],
+  "campaigns": [
+    {
+      "id": "search-working-students-01",
+      "audience": "working-students",
+      "channel": "google",
+      "medium": "cpc",
+      "headline": "Plan College and Work",
+      "description": "Organize tasks and review a manageable plan. Open your StudyFlow workspace.",
+      "cta": "Open your workspace",
+      "offer": "Try the student prototype",
+      "kpi": "cost per signup"
+    },
+    {
+      "id": "search-busy-students-01",
+      "audience": "busy-students",
+      "channel": "google",
+      "medium": "cpc",
+      "headline": "Make a Daily Study Plan",
+      "description": "Choose your time and energy, then review a plan. Open your StudyFlow workspace.",
+      "cta": "Open your workspace",
+      "offer": "Try the student prototype",
+      "kpi": "cost per signup"
+    }
+  ],
+  "limits": {
+    "headline": 30,
+    "description": 90
+  }
+}
