@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {model,validate,render,utm,generate} from './generate.mjs';
+import {mkdtempSync,readFileSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+test('valid model and proof paths',()=>validate(model));
+test('missing proof rejected',()=>{const m=structuredClone(model);m.audiences[0].proof='';assert.throws(()=>validate(m));});
+test('campaign cannot override pricing',()=>{const m=structuredClone(model);m.campaigns[0].pricing='fake';assert.throws(()=>validate(m));});
+test('overlength copy rejected',()=>{const m=structuredClone(model);m.campaigns[0].headline='x'.repeat(31);assert.throws(()=>validate(m));});
+test('paid variant noindex and message match',()=>{const c=model.campaigns[0],h=render(model.audiences[0],c,'https://example.com');assert.match(h,/noindex,follow/);assert.ok(h.includes('<h1>'+c.headline+'</h1>'));assert.match(h,/canonical/);});
+test('UTM fields use campaign ID',()=>{const c=model.campaigns[0],u=new URL(utm(c));assert.equal(u.searchParams.get('campaign_id'),c.id);assert.equal(u.searchParams.get('utm_medium'),'cpc');});
+test('generator produces pages and excludes campaigns from sitemap',()=>{const dir=mkdtempSync(join(tmpdir(),'studyflow-growth-'));try{generate(dir,'https://example.com');assert.match(readFileSync(join(dir,'audience-working-students.html'),'utf8'),/<h1>/);assert.doesNotMatch(readFileSync(join(dir,'growth-sitemap.xml'),'utf8'),/campaign-/);}finally{rmSync(dir,{recursive:true,force:true});}});
