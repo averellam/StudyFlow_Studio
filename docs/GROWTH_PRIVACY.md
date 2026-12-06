@@ -1,0 +1,4 @@
+# Growth privacy and deployment policy
+Local measurement is opt-in and stores only allowlisted campaign IDs and aggregate page/click counts. Decline clears measurement. Never put email, name, task text, session tokens or arbitrary query strings in analytics. Do not enable external analytics until a provider, consent configuration, retention period and deletion procedure are approved.
+Search crawlers may access public content; training crawlers GPTBot, ClaudeBot and Google-Extended are excluded. OAI-SearchBot and PerplexityBot may access public pages. API paths are excluded for all groups; authentication remains the actual access control. A robots block is not a privacy or security mechanism. Paid variants use noindex and canonical to evergreen pages; they must remain crawlable for noindex to be read.
+Use 301 for permanent moved URLs and 302 for temporary campaign experiments. Configure domain redirects only after choosing a real HTTPS hostname.
