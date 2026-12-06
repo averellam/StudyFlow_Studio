@@ -5,14 +5,16 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host",
-    "build": "vite build",
+    "build": "npm run growth:generate && vite build",
     "start": "node server/index.js",
     "server": "node --watch server/index.js",
     "test": "node --test tests/*.test.js",
     "seed": "node server/seed.js",
     "format": "prettier --write src server tests vite.config.js",
     "format:check": "prettier --check src server tests vite.config.js",
-    "lint": "eslint src server tests vite.config.js"
+    "lint": "eslint src server tests vite.config.js",
+    "growth:generate": "node growth/generate.mjs",
+    "growth:test": "node --test growth/*.test.mjs"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

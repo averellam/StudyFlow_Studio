@@ -1,0 +1,7 @@
+# StudyFlow
+> A rule-based student planner for school, work and personal responsibilities. A CS 360 prototype.
+
+- [About](/about.html): product features and limitations.
+- [Help](/growth-help.html): direct answers about planning, reminders and Moss.
+
+No predictive AI, automatic syllabus reading or system push notifications. This file is a proposed discovery convention, not a guarantee of indexing or citations.
