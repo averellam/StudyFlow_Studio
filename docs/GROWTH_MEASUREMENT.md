@@ -1,0 +1,6 @@
+# Local measurement prototype
+The help page and generated landing pages offer opt-in local measurement. The browser stores only counts by allowlisted campaign and event; no personal information or network transmission. Decline clears counts. Visit /growth-dashboard.html in the same browser to see page views and workspace clicks. Clicks divided by views is an interaction ratio, not a signup conversion rate. Counts may exceed views when links are clicked repeatedly. No cross-device, unique-user, signup or retention tracking is implemented.
+
+Verification: run node --test growth/metrics.test.mjs. Browser test: decline, reload and verify zero counts; allow, click workspace, revisit dashboard and check counts; decline again and verify cleared counts. No real user data or synthetic production metrics are claimed.
+
+Production follow-up: choose a consent-aware analytics provider, instrument successful registration and first task events, document retention and deletion, and verify campaign attribution.
