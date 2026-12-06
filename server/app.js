@@ -425,7 +425,7 @@ app.get("/robots.txt", (req, res) => {
   res
     .type("text/plain")
     .send(
-      `User-agent: *\nAllow: /about.html\nDisallow: /api/\n${root ? `Sitemap: ${root.replace(/\/$/, "")}/sitemap.xml\n` : ""}`,
+      `User-agent: *\nDisallow: /api/\n\nUser-agent: GPTBot\nUser-agent: ClaudeBot\nUser-agent: Google-Extended\nDisallow: /\n\nUser-agent: OAI-SearchBot\nUser-agent: PerplexityBot\nDisallow: /api/\n${root && /^https:\/\/[a-zA-Z0-9.-]+(?::\d+)?$/.test(root) ? `Sitemap: ${root}/sitemap.xml\n` : ""}`,
     );
 });
 app.get("/sitemap.xml", (req, res) => {
@@ -441,8 +441,12 @@ app.get("/sitemap.xml", (req, res) => {
       `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${root}/about.html</loc></url></urlset>`,
     );
 });
+app.get("/help", (req, res) => res.redirect(301, "/growth-help.html"));
 app.use(express.static(resolve("dist")));
-app.get("/{*path}", (req, res) => res.sendFile(resolve("dist/index.html")));
+app.get("/{*path}", (req, res) => {
+  res.set("X-Robots-Tag", "noindex, follow");
+  res.sendFile(resolve("dist/index.html"));
+});
 // eslint-disable-next-line no-unused-vars
 app.use((err, req, res, next) => {
   console.error("Request failed:", err.code || err.name);
