@@ -67,3 +67,34 @@ All 14 automated tests passed with zero failures. ESLint, Prettier, the producti
 [View detailed test results](TEST_RESULTS.txt)
 
 Manual browser testing and responsive design verification remain separate testing activities.
+
+## Manual Browser Testing — December 5, 2026
+
+### Desktop Layout
+The desktop homepage was visually verified in Safari.
+
+![Desktop homepage](screenshots/empty-state.png)
+
+### Adaptive Planning
+The planner was tested with 60 available minutes and low energy. It generated two 10-minute work blocks, prioritized the earlier deadline, and displayed remaining estimated work.
+
+![Adaptive planner](screenshots/adaptive-planner.png)
+
+### Responsive Layout
+The website was tested using Safari Responsive Design Mode at 393 × 852 and 430 × 932.
+
+![Mobile layout](screenshots/mobile-layout.png)
+
+![Mobile Plus layout](screenshots/mobile-plus-layout.png)
+
+### Reward System
+Completing tasks earned snacks, and feeding Moss successfully consumed a snack and updated growth progress.
+
+![Reward system](screenshots/mobile-reward-system.png)
+
+![Feeding Moss](screenshots/mobile-feeding-moss.png)
+
+### Known Issue
+Task row controls overlap at narrow screen widths. This issue remains open for a future responsive layout correction.
+
+![Layout issue](screenshots/layout-debug.png)
